@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SRM Smart Grocery Planner</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>SRM Smart Grocery Planner</h1>
+            <p>Optimize your grocery budget using the Knapsack Algorithm</p>
+        </header>
+
+        <main>
+            <section class="input-section">
+                <div class="budget-container">
+                    <label for="budget">Total Budget (₹):</label>
+                    <input type="number" id="budget" value="3000" placeholder="Enter budget">
+                </div>
+
+                <div class="add-item-form">
+                    <h3>Add Item</h3>
+                    <div class="form-row">
+                        <input type="text" id="itemName" placeholder="Item Name (e.g. Milk)">
+                        <select id="itemCategory">
+                            <option value="Essentials">Essentials</option>
+                            <option value="Dairy">Dairy</option>
+                            <option value="Vegetables">Vegetables</option>
+                            <option value="Snacks">Snacks</option>
+                            <option value="Beverages">Beverages</option>
+                            <option value="Other">Other</option>
+                        </select>
+                        <input type="number" id="itemPrice" placeholder="Price (₹)">
+                        <input type="number" id="itemValue" placeholder="Priority (1-10)" min="1" max="10">
+                        <button id="addItemBtn">Add</button>
+                    </div>
+                </div>
+
+                <div class="items-list-container">
+                    <h3>Your Grocery List</h3>
+                    <table id="itemsTable">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Category</th>
+                                <th>Price (₹)</th>
+                                <th>Priority</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Items will be added here -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <button id="optimizeBtn" class="primary-btn">Optimize Budget</button>
+            </section>
+
+            <section class="results-section" id="resultsSection" style="display: none;">
+                <h2>Optimization Results</h2>
+                <div class="summary-cards">
+                    <div class="card">
+                        <span class="label">Total Cost</span>
+                        <span class="value" id="resTotalCost">₹0</span>
+                    </div>
+                    <div class="card">
+                        <span class="label">Total Value Score</span>
+                        <span class="value" id="resTotalValue">0</span>
+                    </div>
+                    <div class="card">
+                        <span class="label">Remaining Budget</span>
+                        <span class="value" id="resRemainingBudget">₹0</span>
+                    </div>
+                </div>
+
+                <h3>Selected Items</h3>
+                <ul id="selectedItemsList" class="selected-list">
+                    <!-- Optimized items will appear here -->
+                </ul>
+            </section>
+        </main>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
