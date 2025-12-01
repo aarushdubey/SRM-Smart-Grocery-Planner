@@ -109,6 +109,9 @@ int main() {
         res.end();
     });
 
-    // Run the app on port 8080
-    app.port(8080).multithreaded().run();
+    // Run the app on port 8080 or PORT env var
+    char* port = std::getenv("PORT");
+    uint16_t iPort = static_cast<uint16_t>(port != NULL ? std::stoi(port) : 8080);
+    std::cout << "PORT = " << iPort << "\n";
+    app.port(iPort).multithreaded().run();
 }
